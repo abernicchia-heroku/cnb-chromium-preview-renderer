@@ -1,6 +1,11 @@
 # Migrating from Dockerfile to CNB-based app - Chromium Preview Renderer
 
-A Node.js application that uses Puppeteer with Chromium for basic rendering tasks like taking screenshots, generating PDFs, and converting HTML to images.
+This is an example of a Node.js application migrated from a Dockerfile to a CNB-based app. It uses Puppeteer with Chromium for basic rendering tasks like taking screenshots, generating PDFs, and converting HTML to images.
+
+## Disclaimer
+
+The author of this article makes any warranties about the completeness, reliability and accuracy of this information. **Any action you take upon the information of this website is strictly at your own risk**, and the author will not be liable for any losses and damages in connection with the use of the website and the information provided. **None of the items included in this repository form a part of the Heroku Services.**
+
 
 ## Features
 
