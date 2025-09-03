@@ -1,0 +1,87 @@
+[_]
+schema-version = "0.2"
+
+[[io.buildpacks.group]]
+id = "heroku/workspace-dir-filter"
+version = "1.0.0"
+
+  [io.buildpacks.group.script]
+  api = "0.10"
+  inline = "./inline-cnb-build.sh"
+
+[[io.buildpacks.group]]
+id = "heroku/chromium"
+uri = "https://github.com/abernicchia-heroku/cnb-chromium-buildpack/releases/download/v1.0.0/cnb-chromium-buildpack-linux-arm64.cnb"
+
+
+[com.heroku.buildpacks.deb-packages]
+install = [
+    # string version of a dependency to install
+    "fonts-noto-color-emoji",
+    "fonts-noto",
+    "fonts-liberation",
+    "fonts-ipafont-gothic",
+    "fonts-wqy-zenhei",
+    "fonts-thai-tlwg",
+    "fonts-khmeros",
+    "fonts-kacst",
+    "fonts-freefont-ttf",
+    "libxss1",
+    "dbus",
+    "dbus-x11",
+    "tini",
+    "poppler-utils",
+    "poppler-data",
+    "libatk1.0-0",
+    "libatk-bridge2.0-0",
+    "libdrm2",
+    "libxkbcommon0",
+    "libxcomposite1",
+    "libxdamage1",
+    "libxfixes3",
+    "libxrandr2",
+    "libgbm1",
+    "libasound2t64",
+    "libatspi2.0-0"
+]
+
+[[io.buildpacks.group]]
+uri = "heroku/deb-packages"
+
+[[io.buildpacks.group]]
+uri = "heroku/nodejs"
+
+[[io.buildpacks.group]]
+uri = "heroku/procfile"
+
+[build]
+builder = "heroku/builder:24"
+
+# https://playwright.dev/docs/release-notes e.g. 1139 is Chromium 139
+[[io.buildpacks.build.env]]
+name='CHROMIUM_VERSION'
+value='1139'
+
+[[io.buildpacks.build.env]]
+name='PUPPETEER_SKIP_CHROMIUM_DOWNLOAD'
+value='true'
+
+[[io.buildpacks.build.env]]
+name='SOURCE_VERSION'
+value='v123'
+
+[[io.buildpacks.build.env]]
+name='DBUS_SESSION_BUS_ADDRESS'
+value='autolaunch:'
+
+[[io.buildpacks.build.env]]
+name='TASK_TYPE'
+value='preview-image'
+
+# To make Heroku app env vars available during both build time and runtime https://devcenter.heroku.com/articles/build-time-config-vars
+[com.heroku.build.labs]
+build_config_vars = true
+
+# to build it locally with pack for arm64/amd64:
+# pack build my-preview-renderer-cnb-chromium --builder heroku/builder:24 --platform linux/arm64
+# pack build my-preview-renderer-cnb-chromium --builder heroku/builder:24 --platform linux/amd64

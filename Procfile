@@ -1,0 +1,1 @@
+web: node build/main/renderer/index.js
